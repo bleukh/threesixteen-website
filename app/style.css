@@ -29,7 +29,7 @@ h1 svg{width:.68em;fill:#00c875;animation:turn 1.4s ease-out}
 .check{--r:-14deg;--y:4vw;--x:175%;background:repeating-conic-gradient(#111 0 25%,#f5f5f5 0 50%) 50%/33.333% 33.333%}
 .green{--r:14deg;--y:4vw;--x:-175%;background:#00c875;display:grid;place-items:center}
 .green svg{width:64%}
-.photo{background:url(/work.png) var(--pos) center/300% auto;position:relative}
+.photo{background:url(/work.webp) var(--pos) center/300% auto;position:relative}
 .p1{--r:-7deg;--y:1vw;--x:88%;--pos:0%;z-index:1}
 .p2{--r:0deg;--y:0px;--x:0%;--pos:50%;z-index:2}
 .p3{--r:7deg;--y:1vw;--x:-88%;--pos:100%;z-index:1}
@@ -76,3 +76,29 @@ section[id]{padding-block:15vw}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .tile.p3 b{left:auto;right:9%}.tile.p1,.tile.p3{background-position-y:24%}
+.line{display:block}
+.arrow{width:.9em;height:.9em;vertical-align:baseline}
+.cta{align-items:center;gap:12px}
+#ai{background:#ffcc00}
+#ai h2{margin-top:4vw;font-size:10vw}
+.examples,.end{display:flex;gap:4vw;justify-content:space-between}
+.examples{margin-top:5vw}
+article{flex:1;border-top:2px solid}
+h3{font-size:clamp(22px,2.1vw,38px);margin-bottom:0}
+p{font-size:clamp(17px,1.4vw,25px);line-height:1.55;max-width:48ch}
+.end{background:#0a0a0a;color:white;padding:32px 5%}
+#contact{background:#f5f5f5}
+#contact h2{font-family:'Red Hat Display Variable',sans-serif;letter-spacing:-.055em}
+#contact a:hover{color:#245bff}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(min-width:851px){
+.hero{padding-top:clamp(12px,3vh,48px)}
+#work{margin:5vw auto 6vw}
+.tile{width:17vw;height:18vw}
+}
+@media(max-width:850px){
+.examples{flex-direction:column}
+header{gap:10px}
+.logo{font-size:clamp(17px,5vw,24px)}
+header .cta{padding:10px;gap:5px}
+}
