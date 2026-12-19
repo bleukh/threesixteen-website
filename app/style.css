@@ -1,0 +1,78 @@
+*{box-sizing:border-box}
+body{margin:0;color:#0a0a0a;font:600 16px 'Red Hat Display Variable','Cairo Variable',sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button{border:none;background:none;font:inherit;padding:0}
+header,nav,.logo,.base,footer{display:flex;align-items:center}
+header{padding:24px 4%;gap:2vw;position:relative;z-index:10}
+.logo{font: bold clamp(22px,2.1vw,42px) Arial;letter-spacing:-.085em;gap:.32em;-webkit-text-stroke:.04em}
+.logo svg{width:.96em}
+nav{position:absolute;left:50%;transform:translateX(-50%);gap:3vw}
+nav a:hover,.language:hover,.base a:hover{color:#245bff}
+.language{margin-inline-start:auto}
+.cta{display:inline-flex;background:#0a0a0a;color:white;padding:14px 24px;white-space:pre}
+.cta:hover{background:#245bff}
+.menu{display:none}
+.hero{text-align:center;overflow:hidden;padding:clamp(35px,5vh,80px) 0 3vw}
+small,.base span,.base a{text-transform:uppercase;font-size:12px;letter-spacing:.08em;font-weight:800}
+i{display:inline-block;width:9px;height:9px;background:#ff3b30;border-radius:100%;margin-inline-end:10px}
+h1,.line{margin:0;font-size:8.6vw;line-height:.96;font-weight:850;letter-spacing:-.075em}
+h1{margin-top:2vw}
+h1 svg{width:.68em;fill:#00c875;animation:turn 1.4s ease-out}
+.line span{position:relative;color:#245bff;animation:highlight 1.6s}
+.line svg{position:absolute;top:88%;left:0;width:100%;stroke-dasharray:600;animation:draw 1.5s ease-out}
+@keyframes turn{from{transform:rotate(-150deg)}}
+@keyframes highlight{0%,30%{color:white;background:black}100%{background:transparent}}
+@keyframes draw{0%,40%{stroke-dashoffset:600}}
+#work{display:flex;justify-content:center;margin:5.5vw auto 7vw}
+.tile{width:18vw;height:20vw;margin:0 -1.1vw;transform:translateY(var(--y)) rotate(var(--r));transition:.4s;box-shadow:0 6px 22px #0002;animation:fan 1s ease-out backwards;position:relative}
+@keyframes fan{from{transform:translateX(var(--x)) rotate(0)}}
+.check{--r:-14deg;--y:4vw;--x:175%;background:repeating-conic-gradient(#111 0 25%,#f5f5f5 0 50%) 50%/33.333% 33.333%}
+.green{--r:14deg;--y:4vw;--x:-175%;background:#00c875;display:grid;place-items:center}
+.green svg{width:64%}
+.photo{background:url(/work.png) var(--pos) center/300% auto;position:relative}
+.p1{--r:-7deg;--y:1vw;--x:88%;--pos:0%;z-index:1}
+.p2{--r:0deg;--y:0px;--x:0%;--pos:50%;z-index:2}
+.p3{--r:7deg;--y:1vw;--x:-88%;--pos:100%;z-index:1}
+button.tile:is(:hover,:focus-visible){transform:translateY(-2vw) scale(1.05);z-index:3}
+b{position:absolute;bottom:6%;left:7%;color:white;font-size:clamp(18px,2.6vw,48px);font-weight:900;letter-spacing:-.06em;text-shadow:0 1px 5px #0005}
+.base{justify-content:space-between;margin:0 4%;white-space:pre}
+.base>*:not(button){width:33%;text-align:start}
+.base a:last-child{text-align:end}
+section[id]{padding:7vw 5%}
+#agency{background:#0a0a0a;color:white}
+h2{font-size:6vw;line-height:1.04;letter-spacing:-.055em;margin-bottom:0}
+details{border-bottom:1px solid;padding:1.4em 0}
+summary{list-style:none;font-size:max(24px,3vw);cursor:pointer}
+summary:after{content:'+';float:right}
+[open] summary:after{content:'−'}
+summary:hover,details[open]{color:#245bff}
+#contact{background:#fc0}
+dialog{padding:0;border:none;width:min(85vw,38vh)}
+dialog::backdrop{background:#000c}
+dialog .photo{aspect-ratio:1/2}
+dialog button{background:white;width:44px;height:44px;font-size:26px}
+.close{position:absolute;right:0;top:0;z-index:5}
+footer{justify-content:space-between}
+:lang(ar):is(h1,.line,h2,small,.base *){letter-spacing:0;line-height:1.4}
+[dir=rtl] summary:after{float:left}
+@media(max-width:850px){
+nav{display:none}
+nav.open{display:grid;top:100%;background:white;width:100%;padding:5%;gap:24px;border-bottom:1px solid}
+.menu{display:block;font-size:22px}
+header{gap:14px;font-size:14px}
+.cta{padding:11px 15px}
+.hero{padding:7vh 0}
+small{font-size:10px}
+h1{margin-top:7vw}
+h1,.line{font-size:10.4vw}
+[dir=rtl] .line{font-size:8vw}
+#work{margin:14vw 0 13vw}
+.tile{width:32vw;height:46vw;flex:none;margin:0 -2vw}
+.check,.green{position:absolute;visibility:hidden}
+.base{flex-direction:column;gap:26px}
+.base span:first-child{order:2;width:auto;font-size:10px}
+.base a:last-child{display:none}
+section[id]{padding-block:15vw}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tile.p3 b{left:auto;right:9%}.tile.p1,.tile.p3{background-position-y:24%}
