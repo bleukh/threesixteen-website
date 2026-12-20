@@ -19,7 +19,7 @@ export async function generateMetadata({params}) {
   return {
     metadataBase: new URL('https://threesixteen.me'),
     title, description,
-    robots: {index:false, follow:true},
+    robots: {index:false, follow:false},
     alternates:{canonical:'/'+lang,languages:{en:'/en',ar:'/ar','x-default':'/en'}},
     openGraph:{title,description,url:'/'+lang,siteName:'ThreeSixteen',type:'website'},
   }
