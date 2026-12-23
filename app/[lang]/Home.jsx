@@ -3,25 +3,7 @@ import { use, useState, useRef } from "react";
 
 import { pages, services, servicePaths } from "./routes";
 function Mark() {
-  return (
-    <svg viewBox="0 0 76 76" aria-hidden="true">
-      {[0, 22, 44].map((y) => (
-        <path
-          key={y}
-          transform={"translate(0 " + y + ")"}
-          d={
-            "M" +
-            (y === 22 ? 64 : 76) +
-            " " +
-            (y === 22 ? 2 : 0) +
-            " L8 14 C-4 17 -2 34 10 31 L" +
-            (y === 22 ? "64 20" : "76 17") +
-            "Z"
-          }
-        />
-      ))}
-    </svg>
-  );
+  return <img src="/ThreeSixteen_Logo.svg" width="48" height="48" alt="" />;
 }
 export default function Home({ params }) {
   const { lang, path } = use(params),
@@ -58,6 +40,7 @@ export default function Home({ params }) {
             "@type": "Organization",
             "@id": "https://threesixteen.me/#agency",
             name: "ThreeSixteen",
+            logo: "https://threesixteen.me/ThreeSixteen_Logo.svg",
             url: "https://threesixteen.me/",
             areaServed: [
               "Saudi Arabia",

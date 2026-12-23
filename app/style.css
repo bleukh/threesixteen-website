@@ -41,8 +41,9 @@ header {
   gap: 0.32em;
   -webkit-text-stroke: 0.04em;
 }
-.logo svg {
-  width: 0.96em;
+.logo img {
+  height: auto;
+  width: 1.4em;
 }
 nav {
   position: absolute;
@@ -177,7 +178,8 @@ h1 svg {
   display: grid;
   place-items: center;
 }
-.green svg {
+.green img {
+  height: auto;
   width: 64%;
 }
 .photo {

@@ -25,6 +25,7 @@ export async function generateMetadata({ params }) {
     metadataBase: new URL("https://threesixteen.me"),
     title,
     description,
+    icons: { icon: "/ThreeSixteen_Logo.svg" },
     robots: { index: false, follow: false },
     alternates: {
       canonical: "/" + lang,
