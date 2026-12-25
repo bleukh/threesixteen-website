@@ -1,18 +1,15 @@
 "use client";
-import { use, useState, useRef } from "react";
-
+import { use } from "react";
 import { pages, services, servicePaths } from "./routes";
-function Mark() {
-  return <img src="/ThreeSixteen_Logo.svg" width="48" height="48" alt="" />;
-}
+import { Agency, Header, Intro, Icon } from "./Identity";
+import Services, { Motif } from "./Services";
+import Portfolio from "./Portfolio";
+
 export default function Home({ params }) {
   const { lang, path } = use(params),
     slug = path?.join("/") || "",
     ar = lang === "ar",
     t = (en, arabic) => (ar ? arabic : en);
-  const [menu, toggle] = useState(false),
-    [project, select] = useState(1),
-    modal = useRef();
   const url = (key) => "/" + lang + (key ? "/" + key : "");
   const link = (key) => (
     <a
@@ -26,12 +23,8 @@ export default function Home({ params }) {
   const show = (...keys) => !slug || keys.includes(slug);
   const serviceIndex = servicePaths.indexOf(slug);
   const talk = t("Let’s talk", "لنتحدث");
-  function open(n) {
-    select(n);
-    modal.current.showModal();
-  }
   return (
-    <>
+    <div id="top">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -54,122 +47,16 @@ export default function Home({ params }) {
           }),
         }}
       />
-      <link rel="preload" as="image" href="/work.webp" />
-      <header id="top">
-        <a className="logo" dir="ltr" href={url("")}>
-          <Mark />
-          ThreeSixteen
-        </a>
-        <nav
-          className={menu ? "open" : ""}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              toggle(false);
-              e.currentTarget.querySelector("details").open = false;
-            }
-          }}
-        >
-          {link("about")}
-          <details
-            className="dropdown"
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget))
-                e.currentTarget.open = false;
-            }}
-          >
-            <summary>{t("Services", "خدماتنا")} ▾</summary>
-            <div>
-              {link("services")}
-              {servicePaths.map(link)}
-              {link("industries")}
-            </div>
-          </details>
-          {["ai", "work", "insights", "contact"].map(link)}
-        </nav>
-        <a
-          className="language"
-          href={(ar ? "/en" : "/ar") + (slug ? "/" + slug : "")}
-        >
-          {t("عربي", "EN")}
-        </a>
-        <a className="cta" href={url("start-a-project")}>
-          {t("Start a Project", "ابدأ مشروعك")} ↗
-        </a>
-        <button
-          className="menu"
-          aria-label={t("Menu", "القائمة")}
-          aria-expanded={menu}
-          onClick={() => toggle(!menu)}
-        >
-          {menu ? "×" : "☰"}
-        </button>
-      </header>
+      {show("work") && <link rel="preload" as="image" href="/work.webp" />}
+      <Header slug={slug} ar={ar} t={t} link={link} url={url} />
       <main>
-        {slug ? (
+        {!slug && <Intro t={t} />}
+        {slug && !["services", "work"].includes(slug) && (
           <div className="pageTitle">
             <a href={url("")}>{t("Home", "الرئيسية")} /</a>
             <h1>{pages[slug][Number(ar)]}</h1>
+            {serviceIndex >= 0 && <Motif index={serviceIndex} />}
           </div>
-        ) : (
-          <section className="hero">
-            <small>
-              <i />
-              {t(
-                "AI-driven creative & digital agency",
-                "وكالة إبداعية ورقمية مدعومة بالذكاء الاصطناعي",
-              )}
-            </small>
-            <h1>
-              {t("Human", "إبداع")}{" "}
-              <svg aria-hidden="true" viewBox="0 0 100 100">
-                {Array.from({ length: 6 }, (_, i) => (
-                  <rect
-                    key={i}
-                    x="43"
-                    width="14"
-                    height="100"
-                    transform={"rotate(" + i * 30 + " 50 50)"}
-                  />
-                ))}
-              </svg>{" "}
-              {t("creativity.", "بشري.")}
-              <span className="line">
-                {t("AI-driven", "ذكاء اصطناعي")}{" "}
-                <span>
-                  {t("impact.", "مؤثّر.")}
-                  <svg viewBox="0 0 300 30" aria-hidden="true">
-                    <path
-                      d="M3 25 Q110 -3 296 10 Q120 8 55 27"
-                      fill="none"
-                      stroke="#245BFF"
-                      strokeWidth="5"
-                    />
-                  </svg>
-                </span>
-              </span>
-            </h1>
-            <div id="fan" dir="ltr">
-              <div className="tile check" />
-              {[1, 2, 3].map((n) => (
-                <button
-                  key={n}
-                  className={"tile photo p" + n}
-                  onClick={() => open(n)}
-                >
-                  <b>P{n}</b>
-                </button>
-              ))}
-              <div className="tile green">
-                <Mark />
-              </div>
-            </div>
-            <div className="actions">
-              <a className="cta" href={url("start-a-project")}>
-                {t("Start a Project", "ابدأ مشروعك")} ↗
-              </a>
-              <a href="#work">{t("Explore our work", "اكتشف أعمالنا")} ↓</a>
-            </div>
-          </section>
         )}
         {!slug && (
           <div className="clients">
@@ -183,32 +70,9 @@ export default function Home({ params }) {
             ))}
           </div>
         )}
-        {show("about") && (
-          <>
-            <section id="agency">
-              <small>01 / {t("Agency", "الوكالة")}</small>
-              <h2>
-                {t(
-                  "We build brands, digital experiences and AI tools for businesses across the GCC and Lebanon.",
-                  "نصمّم الهويات والتجارب الرقمية ونطوّر أدوات الذكاء الاصطناعي للشركات في الخليج ولبنان.",
-                )}
-              </h2>
-            </section>
-          </>
-        )}
+        {show("about") && <Agency t={t} aboutLink={!slug && url("about")} />}
         {show("services") && (
-          <section id="services">
-            <small>02 / {t("Services", "خدماتنا")}</small>
-            {services.map(([en, arabic, desc, translation], i) => (
-              <details key={en}>
-                <summary>{t(en, arabic)}</summary>
-                <p>{t(desc, translation)}</p>
-                <a href={url(servicePaths[i])}>
-                  {t("Explore", "اكتشف")} {t(en, arabic)} ↗
-                </a>
-              </details>
-            ))}
-          </section>
+          <Services t={t} url={url} standalone={!!slug} ar={ar} />
         )}
         {serviceIndex >= 0 && slug !== "ai" && (
           <section id="brief">
@@ -222,28 +86,7 @@ export default function Home({ params }) {
             {link("services")}
           </section>
         )}
-        {show("work") && (
-          <section id="work">
-            <small>
-              03 /{" "}
-              {t(
-                "Selected work · portfolio placeholders",
-                "أعمال مختارة · صور مؤقتة",
-              )}
-            </small>
-            <div className="gallery" dir="ltr">
-              {[1, 2, 3].map((n) => (
-                <button
-                  key={n}
-                  className={"photo p" + n}
-                  onClick={() => open(n)}
-                >
-                  <b>P{n}</b>
-                </button>
-              ))}
-            </div>
-          </section>
-        )}
+        {show("work") && <Portfolio t={t} ar={ar} standalone={!!slug} />}
         {show("ai") && (
           <section id="ai">
             <small>04 / {t("AI solutions", "حلول الذكاء الاصطناعي")}</small>
@@ -277,11 +120,11 @@ export default function Home({ params }) {
             </div>
           </section>
         )}
-        <More slug={slug} t={t} url={url} />
+        <More slug={slug} t={t} />
         {slug !== "start-a-project" && (
           <div className="start">
             <a href={url("start-a-project")}>
-              {t("Start a project", "ابدأ مشروعك")} ↗
+              {t("Start a project", "ابدأ مشروعك")} <Icon direction="up" />
             </a>
           </div>
         )}
@@ -296,21 +139,20 @@ export default function Home({ params }) {
             </p>
             <h2 dir="ltr">
               <a href="mailto:hello@threesixteen.me">
-                hello@threesixteen.me{" "}
-                <svg className="arrow" viewBox="0 0 20 20" aria-hidden="true">
-                  <path
-                    d="M3 17 17 3M4 3H17V16"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    fill="none"
-                  />
-                </svg>
+                hello@threesixteen.me <Icon direction="up" />
               </a>
             </h2>
           </section>
         )}
       </main>
       <div className="directory">
+        <a
+          className="footer-brand"
+          href={url("")}
+          aria-label={t("ThreeSixteen home", "الرئيسية – ثري سكستين")}
+        >
+          <img src="/ThreeSixteen_Logo.svg" alt="" width="68" height="68" />
+        </a>
         {[
           ["about", "services", "ai", "work"],
           ["industries", "markets", "locations", "insights"],
@@ -324,38 +166,11 @@ export default function Home({ params }) {
         <span dir="ltr">© ThreeSixteen</span>
         <a href="#top">{t("Back to top", "العودة إلى الأعلى")} ↑</a>
       </div>
-      <dialog aria-label={t("Portfolio", "معرض الأعمال")} ref={modal} dir="ltr">
-        <div className={"photo p" + project}>
-          <b>P{project}</b>
-        </div>
-        <button
-          className="close"
-          aria-label={t("Close", "إغلاق")}
-          onClick={() => modal.current.close()}
-        >
-          ×
-        </button>
-        <footer>
-          <button
-            aria-label={t("Previous", "السابق")}
-            onClick={() => select(project === 1 ? 3 : project - 1)}
-          >
-            ←
-          </button>
-          {t("Portfolio placeholder", "صورة مؤقتة")}
-          <button
-            aria-label={t("Next", "التالي")}
-            onClick={() => select((project % 3) + 1)}
-          >
-            →
-          </button>
-        </footer>
-      </dialog>
-    </>
+    </div>
   );
 }
 
-function More({ slug, t, url }) {
+function More({ slug, t }) {
   const show = (...keys) => !slug || keys.includes(slug);
   const notes = {
     privacy: t(
