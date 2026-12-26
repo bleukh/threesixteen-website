@@ -1,0 +1,226 @@
+.signature {
+  --accent: var(--sun);
+  isolation: isolate;
+  position: relative;
+  background: var(--ink);
+  color: white;
+  height: calc(100svh - var(--bar));
+  min-height: 510px;
+  max-height: 80vw;
+  padding-block: 0;
+  --motion: 1.05s cubic-bezier(0.18, 0.78, 0.2, 1);
+}
+.signature .art,
+.signature .mask,
+.signature .band,
+.signature .band span,
+.signature .art:after {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.signature .art {
+  outline-offset: -6px;
+  container-type: size;
+}
+.signature .art:after {
+  content: "";
+  background: linear-gradient(#0009, transparent 30%, transparent 42%, #000e);
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.revealed .art:after {
+  opacity: 1;
+}
+.signature .band {
+  --y: calc(36% + var(--step) * 21%);
+  --x: 55%;
+  --w: 34%;
+  --h: 19%;
+  --rise: 26%;
+  clip-path: polygon(
+    var(--x) calc(var(--y) + var(--h) * 0.43),
+    calc(var(--x) + var(--w) * 0.01) calc(var(--y) + var(--h) * 0.18),
+    calc(var(--x) + var(--w) * 0.05) calc(var(--y) - var(--rise) * 0.02),
+    calc(var(--x) + var(--w) * 0.14) calc(var(--y) - var(--rise) * 0.14),
+    calc(var(--x) + var(--w)) calc(var(--y) - var(--rise)),
+    calc(var(--x) + var(--w)) calc(var(--y) - var(--rise) + var(--h) * 0.57),
+    calc(var(--x) + var(--w) * 0.99)
+      calc(var(--y) - var(--rise) + var(--h) * 0.82),
+    calc(var(--x) + var(--w) * 0.95)
+      calc(var(--y) - var(--rise) * 0.98 + var(--h)),
+    calc(var(--x) + var(--w) * 0.86)
+      calc(var(--y) - var(--rise) * 0.86 + var(--h)),
+    var(--x) calc(var(--y) + var(--h))
+  );
+  transition: clip-path var(--motion);
+}
+.signature .band:first-child {
+  --step: 0;
+}
+.signature .band:nth-child(2) {
+  --step: 1;
+}
+.signature .band:last-child {
+  --step: 2;
+}
+.signature .ready .band {
+  animation: unmask 0.75s calc(var(--step) * 0.1s) backwards ease-out;
+}
+@keyframes unmask {
+  from {
+    translate: -8% 7%;
+    opacity: 0;
+  }
+}
+.signature .band span {
+  inset: 8% 8% 0 52%;
+  width: auto;
+  height: auto;
+  background: url(/work.webp) var(--x-photo) var(--y-photo) /
+    max(300.6%, 139cqh) auto no-repeat;
+  transition:
+    inset var(--motion),
+    background-size var(--motion);
+}
+.signature .mask {
+  --x-photo: var(--x);
+  --y-photo: var(--y);
+}
+.signature:dir(rtl) .mask,
+.signature:dir(rtl) .band span {
+  transform: scaleX(-1);
+}
+.signature.revealed .band span {
+  inset: 0;
+  background-size: max(300.6%, 151cqh) auto;
+}
+.signature.revealed .band {
+  --start: calc(var(--step) * 33.3%);
+  --end: calc(var(--start) + 34%);
+  clip-path: polygon(
+    0 var(--start),
+    0 var(--start),
+    0 var(--start),
+    0 var(--start),
+    100% var(--start),
+    100% var(--end),
+    100% var(--end),
+    100% var(--end),
+    100% var(--end),
+    0 var(--end)
+  );
+}
+.signature small,
+.signature h2,
+.signature .tag,
+.signature .browse {
+  position: absolute;
+  inset-inline-start: var(--g);
+}
+.signature small,
+.signature h2,
+.signature .tag {
+  pointer-events: none;
+}
+.signature small {
+  top: 7%;
+}
+.signature h2 {
+  margin: 0;
+  top: 24%;
+  font-size: min(9vw, 16vh);
+  line-height: 0.98;
+  transition:
+    opacity 0.45s,
+    transform var(--motion);
+}
+.signature h2:lang(ar) {
+  line-height: 1.3;
+  font-size: min(8vw, 13vh);
+}
+.signature em,
+.signature b {
+  color: var(--sun);
+}
+.revealed h2 {
+  opacity: 0;
+  transform: translateY(-8vh);
+}
+.signature .tag,
+.signature .browse,
+.signature a {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.signature .tag {
+  bottom: 21%;
+  font-size: clamp(18px, 1.9vw, 40px);
+  transition: font-size var(--motion);
+}
+.signature.revealed .tag {
+  font-size: clamp(26px, 3.5vw, 65px);
+}
+.signature .browse {
+  bottom: 6%;
+  width: 41%;
+  justify-content: space-between;
+}
+.signature a {
+  border-bottom: 2px solid;
+  padding-block: 0.5em;
+}
+.signature a:hover {
+  color: var(--sun);
+}
+.signature .steps button {
+  color: white;
+  background: transparent;
+  border-color: white;
+}
+.signature .steps button:hover {
+  background: white;
+  color: black;
+}
+@media (max-aspect-ratio: 1/1), (max-width: 720px) {
+  .signature {
+    max-height: 165vw;
+    min-height: 540px;
+  }
+  .signature small {
+    top: 4%;
+  }
+  .signature h2,
+  .signature h2:lang(ar) {
+    font-size: 10vw;
+    top: 10%;
+  }
+  .signature h2 br {
+    display: none;
+  }
+  .signature .band {
+    --x: 20%;
+    --w: 60%;
+    --y: calc(34% + var(--step) * 16%);
+    --h: 14.5%;
+    --rise: 14%;
+  }
+  .signature .band span {
+    inset: 19% 19% 17%;
+    background-size: max(300.6%, 97cqh) auto;
+  }
+  .signature .browse {
+    width: auto;
+    inset-inline-end: var(--g);
+    bottom: 3%;
+  }
+  .signature .tag {
+    bottom: 13%;
+  }
+  .signature.revealed .tag {
+    bottom: 19%;
+  }
+}

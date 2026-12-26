@@ -3,6 +3,7 @@ import { use } from "react";
 import { pages, services, servicePaths } from "./routes";
 import { Agency, Header, Intro, Icon } from "./Identity";
 import Services, { Motif } from "./Services";
+import Signature from "./Signature";
 import Portfolio from "./Portfolio";
 
 export default function Home({ params }) {
@@ -86,7 +87,8 @@ export default function Home({ params }) {
             {link("services")}
           </section>
         )}
-        {show("work") && <Portfolio t={t} ar={ar} standalone={!!slug} />}
+        {!slug && <Signature ar={ar} t={t} url={url} />}
+        {slug === "work" && <Portfolio t={t} ar={ar} standalone />}
         {show("ai") && (
           <section id="ai">
             <small>04 / {t("AI solutions", "حلول الذكاء الاصطناعي")}</small>
