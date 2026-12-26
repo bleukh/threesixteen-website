@@ -3,10 +3,12 @@ import { use } from "react";
 import { pages, services, servicePaths } from "./routes";
 import { Agency, Header, Intro, Icon } from "./Identity";
 import Services, { Motif } from "./Services";
+import { Industries, Markets } from "./Region";
+import Launch from "./Launch";
 import Signature from "./Signature";
 import Portfolio from "./Portfolio";
 
-export default function Home({ params }) {
+export default function Home({ params, children }) {
   const { lang, path } = use(params),
     slug = path?.join("/") || "",
     ar = lang === "ar",
@@ -23,7 +25,7 @@ export default function Home({ params }) {
   );
   const show = (...keys) => !slug || keys.includes(slug);
   const serviceIndex = servicePaths.indexOf(slug);
-  const talk = t("Let’s talk", "لنتحدث");
+
   return (
     <div id="top">
       <script
@@ -48,29 +50,43 @@ export default function Home({ params }) {
           }),
         }}
       />
-      {show("work") && <link rel="preload" as="image" href="/work.webp" />}
+      {show("work") && (
+        <link
+          rel="preload"
+          as="image"
+          href={slug ? "/work.webp" : "/hero.webp"}
+        />
+      )}
+      {serviceIndex >= 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Service",
+              provider: { "@id": "https://threesixteen.me/#agency" },
+              name: t(...pages[slug]),
+              description: t(...services[serviceIndex].slice(2)),
+              url: "https://threesixteen.me" + url(slug),
+            }),
+          }}
+        />
+      )}
+      <a className="skip" href="#main">
+        {t("Skip to content", "تخطَّ إلى المحتوى")}
+      </a>
       <Header slug={slug} ar={ar} t={t} link={link} url={url} />
-      <main>
+      <main id="main">
         {!slug && <Intro t={t} />}
-        {slug && !["services", "work"].includes(slug) && (
-          <div className="pageTitle">
-            <a href={url("")}>{t("Home", "الرئيسية")} /</a>
-            <h1>{pages[slug][Number(ar)]}</h1>
-            {serviceIndex >= 0 && <Motif index={serviceIndex} />}
-          </div>
-        )}
-        {!slug && (
-          <div className="clients">
-            <small>
-              {t("Client logos · placeholders", "شعارات العملاء · مؤقتة")}
-            </small>
-            {[1, 2, 3, 4].map((n) => (
-              <strong key={n}>
-                {t("Logo", "شعار")} 0{n}
-              </strong>
-            ))}
-          </div>
-        )}
+        {slug &&
+          !slug.startsWith("insights") &&
+          !["services", "work"].includes(slug) && (
+            <div className="pageTitle">
+              <a href={url("")}>{t("Home", "الرئيسية")} /</a>
+              <h1>{pages[slug][Number(ar)]}</h1>
+              {serviceIndex >= 0 && <Motif index={serviceIndex} />}
+            </div>
+          )}
         {show("about") && <Agency t={t} aboutLink={!slug && url("about")} />}
         {show("services") && (
           <Services t={t} url={url} standalone={!!slug} ar={ar} />
@@ -89,7 +105,8 @@ export default function Home({ params }) {
         )}
         {!slug && <Signature ar={ar} t={t} url={url} />}
         {slug === "work" && <Portfolio t={t} ar={ar} standalone />}
-        {show("ai") && (
+        {!slug && <Launch t={t} url={url} />}
+        {slug === "ai" && (
           <section id="ai">
             <small>04 / {t("AI solutions", "حلول الذكاء الاصطناعي")}</small>
             <h2>{t("AI, applied.", "تطبيقات الذكاء الاصطناعي")}</h2>
@@ -122,30 +139,34 @@ export default function Home({ params }) {
             </div>
           </section>
         )}
-        <More slug={slug} t={t} />
-        {slug !== "start-a-project" && (
-          <div className="start">
-            <a href={url("start-a-project")}>
-              {t("Start a project", "ابدأ مشروعك")} <Icon direction="up" />
-            </a>
-          </div>
-        )}
-        {show("contact", "start-a-project") && (
-          <section id="contact">
-            <small> {talk}</small>
-            <p>
-              {t(
-                "Tell us what you want to achieve, where you operate and when you want to launch.",
-                "أخبرنا عن أهداف مشروعك والأسواق التي تستهدفها وموعد الإطلاق المتوقع.",
-              )}
-            </p>
-            <h2 dir="ltr">
-              <a href="mailto:hello@threesixteen.me">
-                hello@threesixteen.me <Icon direction="up" />
+        <More url={url} slug={slug} t={t}>
+          {children}
+        </More>
+        <section id="outro">
+          <img
+            loading="lazy"
+            src="/ThreeSixteen_Logo.svg"
+            width="160"
+            height="160"
+            alt=""
+          />
+          {slug !== "start-a-project" && (
+            <h2>
+              <a href={url("start-a-project")}>
+                {t("Start a project", "ابدأ مشروعك")} <Icon direction="up" />
               </a>
             </h2>
-          </section>
-        )}
+          )}
+          <p>
+            {t(
+              "Tell us what you’re launching, where and when.",
+              "أخبرنا عن مشروعك والسوق المستهدف وموعد الإطلاق.",
+            )}
+          </p>
+          <a dir="ltr" href="mailto:hello@threesixteen.me">
+            hello@threesixteen.me
+          </a>
+        </section>
       </main>
       <div className="directory">
         <a
@@ -172,7 +193,7 @@ export default function Home({ params }) {
   );
 }
 
-function More({ slug, t }) {
+function More({ url, slug, t, children }) {
   const show = (...keys) => !slug || keys.includes(slug);
   const notes = {
     privacy: t(
@@ -188,29 +209,6 @@ function More({ slug, t }) {
       "لا تستخدم هذه النسخة ملفات تعريف ارتباط للإعلانات أو التحليلات.",
     ),
   };
-  const articles = [
-    [
-      t("When does a brand need a refresh?", "متى تحتاج الهوية إلى تحديث؟"),
-      t(
-        "Put your proposal, homepage and latest campaign side by side. If the promise changes between them, settle the message before changing the logo.",
-        "قارن عرضك التجاري بصفحتك الرئيسية وآخر حملة. إذا اختلف الوعد بينها، وحّد الرسالة قبل تغيير الشعار.",
-      ),
-    ],
-    [
-      t("Designing for Arabic first", "تصميم يبدأ بالعربية"),
-      t(
-        "Write the Arabic headline before choosing the layout. Test how it wraps on a phone and keep numbers and email addresses readable in both directions.",
-        "اكتب العنوان العربي قبل اختيار التخطيط. اختبر التفاف السطور على الهاتف واتجاه الأرقام وعناوين البريد.",
-      ),
-    ],
-    [
-      t("Where should automation start?", "من أين تبدأ الأتمتة؟"),
-      t(
-        "Choose one repetitive task. Time it for a week, then compare the automated version including the time a person needs to check it.",
-        "اختر مهمة متكررة وقس وقتها لأسبوع. قارن ذلك بوقت التنفيذ الآلي مع احتساب وقت المراجعة البشرية.",
-      ),
-    ],
-  ];
   return (
     <>
       {notes[slug] && (
@@ -218,126 +216,62 @@ function More({ slug, t }) {
           <p>{notes[slug]}</p>
         </section>
       )}
-      {show("about") && (
+
+      {slug === "about" && (
         <>
-          {slug === "about" && (
-            <section id="team">
-              <small>{t("Our story & team", "قصتنا وفريقنا")}</small>
-              <h2>
-                {t(
-                  "ThreeSixteen brings strategy, design and technology together across three countries.",
-                  "تجمع ثري سكستين بين الاستراتيجية والتصميم والتقنية في ثلاث دول.",
-                )}
-              </h2>
-              <p>
-                {t(
-                  "Team portraits and biographies · placeholder",
-                  "صور الفريق ونبذ تعريفية · مساحة مؤقتة",
-                )}
-              </p>
-            </section>
-          )}
-          <section id="impact">
-            <small>05 / {t("Impact", "الأثر")}</small>
-            <h2>
-              {t("What changed for the client?", "ما الذي تغيّر لدى العميل؟")}
-            </h2>
-            <p>
-              {t(
-                "Placeholder for verified project results.",
-                "مساحة مخصّصة لنتائج المشاريع الموثّقة.",
-              )}
-            </p>
-          </section>
-          <section id="process">
-            <small>06 / {t("Why ThreeSixteen", "لماذا ثري سكستين؟")}</small>
-            <h2>
-              {t(
-                "One team, from the first brief to launch.",
-                "فريق واحد من الفكرة إلى الإطلاق.",
-              )}
-            </h2>
-            <div className="examples">
-              {[
-                [
-                  t("01. Define", "١. نحدّد"),
-                  t(
-                    "Agree on the audience, business goal and measure of success.",
-                    "نتفق على الجمهور والهدف ومقياس النجاح.",
-                  ),
-                ],
-                [
-                  t("02. Create", "٢. نبتكر"),
-                  t(
-                    "Test concepts in Arabic and English before production.",
-                    "نختبر الأفكار بالعربية والإنجليزية قبل الإنتاج.",
-                  ),
-                ],
-                [
-                  t("03. Launch", "٣. نطلق"),
-                  t(
-                    "Track enquiries and refine the campaign using real feedback.",
-                    "نتابع الاستفسارات ونطوّر الحملة بناءً على آراء الجمهور.",
-                  ),
-                ],
-              ].map(([title, text]) => (
-                <article key={title}>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-          <div className="clients">
-            <small>{t("Testimonials", "آراء العملاء")}</small>
-            {t(
-              "Placeholder for approved client quotes",
-              "مساحة لشهادات العملاء المعتمدة",
-            )}
-          </div>
+          <Launch t={t} url={url} />
         </>
       )}
-      {show("industries") && (
-        <section id="industries">
-          <small>07 / {t("Industries", "القطاعات")}</small>
-          <h2>
-            {t(
-              "Luxury, hospitality, real estate, retail and the public sector.",
-              "الفخامة والضيافة والعقارات والتجزئة والقطاع العام.",
-            )}
-          </h2>
-        </section>
-      )}
-      {show("markets", "locations", "about") && (
-        <section id="markets">
-          <small>08 / {t("Our locations", "مواقعنا")}</small>
-          <h2>
-            {t("Cyprus · Lebanon · Saudi Arabia", "قبرص · لبنان · السعودية")}
-          </h2>
-          <p>
-            {t(
-              "Serving Lebanon and the GCC across Saudi Arabia, the UAE, Qatar, Kuwait, Bahrain and Oman.",
-              "نخدم لبنان والأسواق الخليجية في السعودية والإمارات وقطر والكويت والبحرين وعُمان.",
-            )}
-          </p>
-        </section>
-      )}
-      {show("insights") && (
-        <section id="insights">
-          <small>09 / {t("Insights", "مقالات")}</small>
-          {articles.map(([title, text]) => (
-            <details key={title}>
-              <summary>{title}</summary>
-              <p>{text}</p>
-            </details>
-          ))}
-        </section>
-      )}
+      {show("industries") && <Industries t={t} url={url} />}
+      {show("markets", "locations", "about") && <Markets t={t} slug={slug} />}
+      {children}
       {show("contact") && (
         <section id="faq">
           <small>
-            10 / {t("Frequently asked questions", "الأسئلة الشائعة")}
+            08 / {t("Frequently asked questions", "الأسئلة الشائعة")}
           </small>
+          <details>
+            <summary>
+              {t(
+                "What should we include in a project brief?",
+                "ماذا نذكر في موجز المشروع؟",
+              )}
+            </summary>
+            <p>
+              {t(
+                "Share your business goal, audience, markets and launch date. Include any brand guidelines, budget range and people who need to approve the work.",
+                "أرسل هدفك وجمهورك والأسواق وموعد الإطلاق، وأرفق دليل الهوية ونطاق الميزانية وأسماء المسؤولين عن الموافقة إن توفّرت.",
+              )}
+            </p>
+          </details>
+          <details>
+            <summary>
+              {t(
+                "How do you estimate cost and timing?",
+                "كيف تحدّدون التكلفة والمدة؟",
+              )}
+            </summary>
+            <p>
+              {t(
+                "We scope the deliverables, languages, production needs and review rounds. For a fixed launch date, we can separate essentials from work that can follow later.",
+                "نحدّد المطلوب واللغات واحتياجات الإنتاج وجولات المراجعة. إذا كان موعد الإطلاق ثابتاً، نرتّب الأولويات ونفصل الضروري عمّا يمكن تأجيله.",
+              )}
+            </p>
+          </details>
+          <details>
+            <summary>
+              {t(
+                "Where does AI fit into a campaign?",
+                "ما دور الذكاء الاصطناعي في الحملة؟",
+              )}
+            </summary>
+            <p>
+              {t(
+                "We can explore visual directions and draft variations with AI. Our creative team selects the direction and reviews the copy, imagery and cultural context before launch.",
+                "نستخدم الذكاء الاصطناعي لاستكشاف اتجاهات بصرية واقتراح صيغ مختلفة. يختار الفريق الإبداعي الاتجاه ويراجع النصوص والصور وملاءمتها الثقافية قبل الإطلاق.",
+              )}
+            </p>
+          </details>
           <details>
             <summary>
               {t(

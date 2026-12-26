@@ -387,6 +387,7 @@ header .cta {
   background-repeat: no-repeat;
 }
 .inset::after {
+  background-image: url(/hero.webp);
   content: "";
   position: absolute;
   inset: -25% 0;

@@ -1,4 +1,5 @@
 .signature {
+  content-visibility: auto;
   --accent: var(--sun);
   isolation: isolate;
   position: relative;

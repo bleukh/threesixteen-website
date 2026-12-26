@@ -35,6 +35,7 @@ export async function generateMetadata({ params }) {
       title,
       description,
       url: "/" + lang,
+      locale: ar ? "ar_SA" : "en_GB",
       siteName: "ThreeSixteen",
       type: "website",
     },
